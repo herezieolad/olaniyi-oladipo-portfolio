@@ -47,6 +47,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-link { border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
 .nav-link span { margin-left: 7px; }
+.nav-links { display: flex; gap: 22px; }
 
 .hero-grid {
   min-height: 533px;
@@ -274,6 +275,48 @@ h1 span { font-weight: 700; color: transparent; -webkit-text-stroke: 2px var(--i
 .orange .pdf-mark { box-shadow: 14px 14px 0 var(--orange); }
 .compact-card .project-content h3 { font-size: 34px; }
 
+.alternate { border-top: 1px solid var(--ink); }
+.credentials { border-top: 1px solid var(--ink); }
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.credential-card {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  padding: 24px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.credential-card:nth-child(odd) { background: var(--lime); }
+.credential-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 var(--ink); }
+.credential-type {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.credential-card h3 {
+  font-size: 25px;
+  line-height: 1.08;
+  margin: 28px 0 14px;
+}
+.credential-card p {
+  color: rgba(23, 24, 18, 0.72);
+  line-height: 1.5;
+  margin: 0;
+}
+.credential-link {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 footer {
   min-height: 120px;
   display: flex;
@@ -296,10 +339,14 @@ footer {
   .project-card, .compact-card { grid-column: span 12; }
   .featured .project-image { height: 430px; }
   .section-heading { align-items: start; gap: 25px; flex-direction: column; }
+  .credential-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
   .nav { margin: 0 20px; }
+  .nav-links { gap: 10px; font-size: 10px; }
+  .nav-links .nav-link { white-space: nowrap; }
+  .credential-grid { grid-template-columns: 1fr; }
   .hero-grid { padding: 50px 20px 55px; }
   h1 { font-size: 58px; }
   .hero-aside { font-size: 15px; }
