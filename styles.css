@@ -331,6 +331,37 @@ footer {
   letter-spacing: 0.1em;
 }
 
+.project-header { background: var(--lime); border-bottom: 1px solid var(--ink); }
+.project-detail { max-width: 1100px; min-height: 80vh; margin: 0 auto; padding: 80px 5vw 110px; }
+.detail-intro { max-width: 850px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.detail-kind { margin: 0 0 18px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.detail-title { font-size: clamp(42px, 7vw, 82px); line-height: 0.98; }
+.detail-summary { max-width: 760px; margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: rgba(23, 24, 18, 0.75); }
+.detail-tags { margin-top: 28px; }
+.detail-section { padding: 42px 0; border-bottom: 1px solid var(--line); }
+.detail-section h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 22px; }
+.detail-section ul { margin: 0; padding-left: 22px; max-width: 760px; }
+.detail-section li { padding: 7px 0 7px 6px; line-height: 1.55; }
+.detail-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.detail-gallery figure { margin: 0; background: var(--white); border: 1px solid var(--line); }
+.detail-gallery img { display: block; width: 100%; max-height: 520px; object-fit: contain; background: #e8e8e3; }
+.detail-gallery figcaption { padding: 12px 14px; font-size: 12px; line-height: 1.4; }
+.pdf-viewer { display: block; width: 100%; height: min(80vh, 900px); border: 1px solid var(--line); background: #e8e8e3; }
+.detail-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 18px 10px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.detail-button:hover { background: var(--lime); }
+.attachment-note { max-width: 720px; line-height: 1.6; color: rgba(23, 24, 18, 0.72); }
+.detail-back { display: inline-block; margin-top: 36px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; font-weight: 700; }
+
 @media (max-width: 900px) {
   .hero { min-height: auto; }
   .hero-grid { grid-template-columns: 1fr; min-height: 560px; }
@@ -358,5 +389,8 @@ footer {
   .terminal-preview { padding: 30px 24px; font-size: 14px; }
   .network-preview { padding: 24px 14px; }
   .host-node, .server-node { width: 88px; height: 88px; font-size: 11px; }
+  .project-detail { padding: 55px 20px 75px; }
+  .detail-gallery { grid-template-columns: 1fr; }
+  .pdf-viewer { height: 68vh; }
   footer { align-items: flex-start; flex-direction: column; gap: 8px; }
 }

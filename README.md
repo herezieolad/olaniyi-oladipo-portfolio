@@ -1,6 +1,6 @@
-# CSCE 3605 Coursework Portfolio
+# Olaniyi Oladipo — Coursework & IT Portfolio
 
-This directory contains a static GitHub Pages portfolio for Olaniyi Oladipo's CSCE 3605 coursework.
+This directory contains a static GitHub Pages portfolio for coursework, networking projects, and IT certifications. Portfolio cards open web-based project pages with summaries, screenshots, and in-page PDF previews. Original Word documents are optional downloads.
 
 ## Preview locally
 
