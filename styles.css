@@ -221,6 +221,7 @@ h1 span { font-weight: 700; color: transparent; -webkit-text-stroke: 2px var(--i
 }
 
 .document-preview { background: #20251f; }
+.lab2-preview img { object-fit: contain; }
 .terminal-preview {
   height: 100%;
   display: flex;
@@ -342,6 +343,10 @@ footer {
 .detail-section h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 22px; }
 .detail-section ul { margin: 0; padding-left: 22px; max-width: 760px; }
 .detail-section li { padding: 7px 0 7px 6px; line-height: 1.55; }
+.detail-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.detail-metric { min-height: 125px; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px; border: 1px solid var(--ink); background: var(--white); }
+.detail-metric-value { font: 700 clamp(22px, 3vw, 34px) Arial, Helvetica, sans-serif; letter-spacing: -0.04em; }
+.detail-metric-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
 .detail-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .detail-gallery figure { margin: 0; background: var(--white); border: 1px solid var(--line); }
 .detail-gallery img { display: block; width: 100%; max-height: 520px; object-fit: contain; background: #e8e8e3; }
@@ -391,6 +396,7 @@ footer {
   .host-node, .server-node { width: 88px; height: 88px; font-size: 11px; }
   .project-detail { padding: 55px 20px 75px; }
   .detail-gallery { grid-template-columns: 1fr; }
+  .detail-metrics { grid-template-columns: 1fr; }
   .pdf-viewer { height: 68vh; }
   footer { align-items: flex-start; flex-direction: column; gap: 8px; }
 }

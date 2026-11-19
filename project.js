@@ -36,45 +36,48 @@ const projects = {
   },
   "3605-filesystem": {
     course: "CSCE 3605 · Systems Programming",
-    title: "Filesystem, Processes & Automation",
-    kind: "Lab 2",
-    summary: "A Linux systems lab guide covering file permissions, hard links, process control, scheduling priority, and cron-based task automation.",
+    title: "Linux Filesystem & Process-Control Practicum",
+    kind: "Lab 2 · Submitted practicum evidence",
+    summary: "This four-page practicum report includes terminal screenshots documenting user and group setup, filesystem permissions, process control, scheduling priority, and cron-based task automation.",
     highlights: [
-      "Modify file and directory permissions with chmod, chgrp, and umask.",
-      "Create and remove hard links.",
-      "Monitor processes and send signals with ps, top, and kill.",
-      "Adjust process priority and schedule tasks with crontab."
+      "Page 1 documents users, directory permissions, and group access with terminal output.",
+      "Page 2 covers process control and process priority.",
+      "Page 3 documents task automation with cron."
     ],
     skills: ["Linux", "Filesystem permissions", "Processes", "Cron"],
+    images: [{ src: "assets/lab2-filesystem-evidence.png", alt: "Submitted terminal evidence for filesystem permissions and group access" }],
+    file: "CSCE 3605 Lab 2 Practicum - Olaniyi Oladipo.pdf",
+    fileLabel: "Open full Lab 2 practicum in a new tab",
+    relatedFile: "csce3605_lab_02-2025.docx",
+    relatedLabel: "Download Lab 2 reference guide (DOCX)"
+  },
+  "3605-guide": {
+    course: "CSCE 3605 · Systems Programming",
+    title: "Lab 2 Reference Guide",
+    kind: "Lab instructions",
+    summary: "The original lab guide describes the exercises for Linux filesystem permissions, links, process control, priority, and cron.",
+    highlights: [
+      "This is the lab instruction document, not the practicum evidence.",
+      "The submitted practicum report and terminal screenshots are available in the Filesystem & Process-Control Practicum project."
+    ],
+    skills: ["Linux", "Lab instructions", "Filesystem", "Process control"],
     file: "csce3605_lab_02-2025.docx",
-    fileLabel: "Download original lab guide (DOCX)"
+    fileLabel: "Download lab guide (DOCX)"
   },
   "3605-deployment": {
     course: "CSCE 3605 · Systems Programming",
-    title: "Ubuntu Server Deployment",
-    kind: "Lab 3",
-    summary: "A practical guide to creating a VMware virtual machine and installing Ubuntu Server with network access and OpenSSH.",
+    title: "Ubuntu Server Setup Guide",
+    kind: "Lab 3 · Reference instructions",
+    summary: "The provided Lab 3 document is an installation guide with setup steps and reference images; a separate results practicum is not included in this file.",
     highlights: [
       "Configure virtual-machine storage, memory, and network adapter settings.",
       "Install Ubuntu Server and configure its initial system settings.",
-      "Enable OpenSSH during setup for remote administration."
+      "Enable OpenSSH during setup for remote administration.",
+      "For submitted server results and screenshots, see the Apache Server Configuration & Hardening practicum."
     ],
     skills: ["Ubuntu Server", "VMware", "Networking", "SSH"],
     file: "csce3605_lab_03-2025.docx",
     fileLabel: "Download original lab guide (DOCX)"
-  },
-  "3605-practicum": {
-    course: "CSCE 3605 · Systems Programming",
-    title: "Lab 2 Practicum Report",
-    kind: "Lab 2 · Practicum",
-    summary: "The submitted practicum report for Linux filesystem, process-control, scheduling, and task-automation exercises.",
-    highlights: [
-      "The report is available to read in the embedded PDF viewer below.",
-      "The original PDF can also be opened in a separate browser tab."
-    ],
-    skills: ["Linux", "System administration", "Technical reporting"],
-    file: "CSCE 3605 Lab 2 Practicum - Olaniyi Oladipo.pdf",
-    fileLabel: "Open original PDF in a new tab"
   },
   "3605-week7": {
     course: "CSCE 3605 · Systems Programming",
@@ -108,10 +111,20 @@ const projects = {
   },
   "3530-report": {
     course: "CSCE 3530 · Introduction to Computer Networks",
-    title: "Network Performance Report",
+    title: "Network Performance Results",
     kind: "Assignment 3 · Technical report",
-    summary: "Report documenting the web-server assignment, measurements, and performance analysis.",
-    highlights: ["Read the complete report in the embedded PDF viewer below."],
+    summary: "Measured results from the web-server experiments, summarized here for quick review and available in the full report below.",
+    highlights: [
+      "Median latency across three 100-request runs: 0.270–0.286 ms.",
+      "Mean throughput across three 1,000-request runs: 1,594.7 requests per second.",
+      "No request failures were recorded in the reported latency or throughput runs.",
+      "The report also compares response times as requested file sizes increase."
+    ],
+    results: [
+      { value: "0.270–0.286 ms", label: "Median latency" },
+      { value: "1,594.7 req/s", label: "Mean throughput" },
+      { value: "0", label: "Reported request failures" }
+    ],
     skills: ["Network performance", "Measurement", "Technical reporting"],
     file: "assets/3530/Assignment 3 Report-Olaniyi Oladipo.pdf",
     fileLabel: "Open original PDF in a new tab"
@@ -280,6 +293,25 @@ if (!project) {
     root.append(gallery);
   }
 
+  if (project.results?.length) {
+    const results = document.createElement("section");
+    results.className = "detail-section";
+    results.append(addText("h2", "", "Measured results"));
+    const resultGrid = document.createElement("div");
+    resultGrid.className = "detail-metrics";
+    project.results.forEach((result) => {
+      const card = document.createElement("article");
+      card.className = "detail-metric";
+      card.append(
+        addText("span", "detail-metric-value", result.value),
+        addText("span", "detail-metric-label", result.label)
+      );
+      resultGrid.append(card);
+    });
+    results.append(resultGrid);
+    root.append(results);
+  }
+
   if (project.file) {
     const attachment = document.createElement("section");
     attachment.className = "detail-section attachment-section";
@@ -318,6 +350,14 @@ if (!project) {
       sourceLink.rel = "noopener noreferrer";
       sourceLink.textContent = project.sourceLabel;
       attachment.append(sourceLink);
+    }
+    if (project.relatedFile) {
+      const relatedLink = document.createElement("a");
+      relatedLink.className = "detail-button";
+      relatedLink.href = project.relatedFile;
+      relatedLink.setAttribute("download", "");
+      relatedLink.textContent = project.relatedLabel;
+      attachment.append(relatedLink);
     }
     root.append(attachment);
   }
