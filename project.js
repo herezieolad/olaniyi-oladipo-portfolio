@@ -156,6 +156,21 @@ const projects = {
       { src: "assets/3530/Home_Night_MIT_Ping_Traceroute_Paradox.png", alt: "Night ping and traceroute result" }
     ]
   },
+  "comptia-techplus": {
+    course: "CompTIA · Verified certification",
+    title: "CompTIA Tech+",
+    kind: "Professional certification",
+    summary: "Earned the CompTIA Tech+ certification, demonstrating foundational knowledge of computing, IT infrastructure, applications and software, software development, database fundamentals, and security.",
+    highlights: [
+      "Issued by CompTIA to Olaniyi Oladipo.",
+      "Demonstrates the ability to install software, establish basic network connectivity, and identify and prevent basic security risks.",
+      "Credential details and verification are available from Credly."
+    ],
+    skills: ["Computing", "IT infrastructure", "Networking", "Software", "Databases", "Security"],
+    images: [{ src: "assets/certificates/comptia-techplus-badge.png", alt: "Official CompTIA Tech+ Certified badge" }],
+    credentialUrl: "https://www.credly.com/badges/85a8436a-d482-40fe-9b0c-7b86a5c169f8/public_url",
+    credentialLabel: "Verify CompTIA Tech+ on Credly"
+  },
   "google-professional": {
     course: "Google · Coursera",
     title: "Google IT Support Professional Certificate",
@@ -360,6 +375,20 @@ if (!project) {
       attachment.append(relatedLink);
     }
     root.append(attachment);
+  }
+
+  if (project.credentialUrl) {
+    const verification = document.createElement("section");
+    verification.className = "detail-section";
+    verification.append(addText("h2", "", "Verify credential"));
+    const credentialLink = document.createElement("a");
+    credentialLink.className = "detail-button primary";
+    credentialLink.href = project.credentialUrl;
+    credentialLink.target = "_blank";
+    credentialLink.rel = "noopener noreferrer";
+    credentialLink.textContent = project.credentialLabel;
+    verification.append(credentialLink);
+    root.append(verification);
   }
 
   const footer = document.createElement("a");

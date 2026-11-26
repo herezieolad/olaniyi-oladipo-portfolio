@@ -293,6 +293,7 @@ h1 span { font-weight: 700; color: transparent; -webkit-text-stroke: 2px var(--i
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 .credential-card:nth-child(odd) { background: var(--lime); }
+.credential-badge { width: 140px; height: 74px; object-fit: contain; object-position: left center; margin: -4px 0 20px; }
 .credential-card:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 var(--ink); }
 .credential-type {
   text-transform: uppercase;
